@@ -1,0 +1,2394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Swami Photoframes - Premium 3D Frame Creator</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #c5a880;
+            --primary-dark: #a88d65;
+            --primary-light: #e5d5c0;
+            --dark-bg: #0f0f11;
+            --dark-card: #18181c;
+            --dark-border: #2c2c35;
+            --text-light: #f3f4f6;
+            --text-muted: #9ca3af;
+            --accent: #d97706;
+            --white: #ffffff;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Outfit', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--dark-bg);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--dark-border);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary);
+        }
+
+        /* Utility classes */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: #0f0f11;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(197, 168, 128, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-light);
+            border: 1px solid var(--dark-border);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: var(--primary);
+        }
+
+        /* Header / Navbar */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(15, 15, 17, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--dark-border);
+            padding: 15px 0;
+        }
+
+        .nav-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--text-light);
+        }
+
+        .logo-icon {
+            font-size: 1.8rem;
+            color: var(--primary);
+            text-shadow: 0 0 10px rgba(197, 168, 128, 0.3);
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .logo-text span {
+            color: var(--primary);
+            font-weight: 400;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav-btn {
+            background: none;
+            border: none;
+            color: var(--text-light);
+            font-size: 1.2rem;
+            cursor: pointer;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .nav-btn:hover {
+            color: var(--primary);
+        }
+
+        .badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--accent);
+            color: white;
+            font-size: 0.7rem;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 100px 0 60px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -200px;
+            right: -200px;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(197, 168, 128, 0.08) 0%, rgba(0,0,0,0) 70%);
+            z-index: -1;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            line-height: 1.15;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .hero-content h1 span {
+            color: var(--primary);
+            font-style: italic;
+        }
+
+        .hero-content p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 35px;
+            max-width: 540px;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 50px;
+            border-top: 1px solid var(--dark-border);
+            padding-top: 30px;
+        }
+
+        .stat-item h3 {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .stat-item p {
+            font-size: 0.85rem;
+            margin-bottom: 0;
+            color: var(--text-muted);
+        }
+
+        .hero-image-wrapper {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-card-3d {
+            width: 320px;
+            height: 400px;
+            background: #1e1e24;
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            perspective: 1000px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        /* Categories Section */
+        .categories {
+            padding: 80px 0;
+            border-top: 1px solid var(--dark-border);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .cat-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .cat-tab {
+            background: var(--dark-card);
+            border: 1px solid var(--dark-border);
+            color: var(--text-muted);
+            padding: 10px 24px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .cat-tab:hover, .cat-tab.active {
+            border-color: var(--primary);
+            color: var(--text-light);
+            background: rgba(197, 168, 128, 0.05);
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: var(--dark-card);
+            border: 1px solid var(--dark-border);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-dark);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .product-img-wrapper {
+            position: relative;
+            height: 280px;
+            overflow: hidden;
+            background: #131316;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .product-img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            border: 4px solid #000;
+            transition: var(--transition);
+        }
+
+        .product-card:hover .product-img {
+            transform: scale(1.03);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--primary);
+            color: #0f0f11;
+            padding: 4px 12px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            border-radius: 20px;
+            text-transform: uppercase;
+        }
+
+        .product-actions-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(15, 15, 17, 0.8);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .product-img-wrapper:hover .product-actions-overlay {
+            opacity: 1;
+        }
+
+        .product-info {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .product-cat {
+            color: var(--primary);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .product-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--text-light);
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .product-price {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-light);
+        }
+
+        .product-price span {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        /* 3D Visualizer Studio Section */
+        .studio {
+            padding: 80px 0;
+            background: #131316;
+            border-top: 1px solid var(--dark-border);
+            border-bottom: 1px solid var(--dark-border);
+        }
+
+        .studio-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 992px) {
+            .studio-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+
+        /* Visualizer Panel Left */
+        .visualizer-panel {
+            background: var(--dark-card);
+            border: 1px solid var(--dark-border);
+            border-radius: 16px;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            min-height: 500px;
+            overflow: hidden;
+        }
+
+        .visualizer-view-tabs {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            display: flex;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid var(--dark-border);
+            border-radius: 30px;
+            padding: 4px;
+            z-index: 10;
+        }
+
+        .view-tab {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            padding: 8px 18px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .view-tab.active {
+            background: var(--primary);
+            color: #0f0f11;
+        }
+
+        .visualizer-workspace {
+            width: 100%;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* 3D Frame Styles */
+        .frame-3d-container {
+            perspective: 1200px;
+            width: 320px;
+            height: 380px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 5;
+            cursor: grab;
+        }
+
+        .frame-3d-container:active {
+            cursor: grabbing;
+        }
+
+        .frame-3d-card {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transform: rotateY(0deg) rotateX(0deg);
+            transition: transform 0.15s ease-out;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Realistic shadows */
+        .frame-shadow {
+            position: absolute;
+            inset: -15px;
+            background: rgba(0, 0, 0, 0.65);
+            filter: blur(25px);
+            transform: translateZ(-20px);
+            pointer-events: none;
+            border-radius: 4px;
+            transition: var(--transition);
+        }
+
+        .frame-glass-reflection {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.25) 0%, rgba(255, 255, 255, 0.03) 40%, rgba(255, 255, 255, 0) 60%);
+            z-index: 4;
+            pointer-events: none;
+            mix-blend-mode: overlay;
+        }
+
+        /* Physical Frame Sides (3D Thickness) */
+        .frame-side {
+            position: absolute;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .frame-side-top {
+            top: 0; left: 0; right: 0;
+            height: 15px;
+            transform-origin: top;
+            transform: rotateX(-90deg);
+        }
+
+        .frame-side-bottom {
+            bottom: 0; left: 0; right: 0;
+            height: 15px;
+            transform-origin: bottom;
+            transform: rotateX(90deg);
+        }
+
+        .frame-side-left {
+            left: 0; top: 0; bottom: 0;
+            width: 15px;
+            transform-origin: left;
+            transform: rotateY(90deg);
+        }
+
+        .frame-side-right {
+            right: 0; top: 0; bottom: 0;
+            width: 15px;
+            transform-origin: right;
+            transform: rotateY(-90deg);
+        }
+
+        /* Custom frame types styled in CSS */
+        .frame-style-gold {
+            border: 24px solid;
+            border-image: linear-gradient(to right, #d4af37, #f3e5ab, #aa7c11, #f3e5ab, #d4af37) 1;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+            background-color: #fcf8f2;
+        }
+
+        .frame-style-mahogany {
+            border: 24px solid;
+            border-image: linear-gradient(to right, #4a1c0d, #702f1a, #331207, #702f1a, #4a1c0d) 1;
+            box-shadow: inset 0 0 8px rgba(0,0,0,0.6);
+            background-color: #f7f3eb;
+        }
+
+        .frame-style-black {
+            border: 20px solid #1a1a1a;
+            box-shadow: inset 0 0 6px rgba(0,0,0,0.7);
+            background-color: #fbfbfb;
+        }
+
+        .frame-style-silver {
+            border: 20px solid;
+            border-image: linear-gradient(to right, #b0b0b0, #ffffff, #808080, #ffffff, #b0b0b0) 1;
+            box-shadow: inset 0 0 8px rgba(0,0,0,0.4);
+            background-color: #fafafa;
+        }
+
+        .frame-style-white {
+            border: 22px solid #eeeeee;
+            box-shadow: inset 0 0 4px rgba(0,0,0,0.2);
+            background-color: #f5f5f5;
+        }
+
+        .frame-matting {
+            width: 100%;
+            height: 100%;
+            padding: 20px; /* Represents dynamic matting size */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f5f3e9; /* Matting color */
+            box-shadow: inset 0 0 8px rgba(0,0,0,0.15);
+            transition: var(--transition);
+        }
+
+        .frame-artwork-container {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+            position: relative;
+        }
+
+        .frame-artwork {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Room Visualizer Background */
+        .room-wall-bg {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            transition: var(--transition);
+            z-index: 1;
+            display: none;
+        }
+
+        /* Modern room mockup inside CSS */
+        .room-overlay-svg {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            z-index: 3;
+            pointer-events: none;
+        }
+
+        /* Studio Controls Right */
+        .studio-controls {
+            background: var(--dark-card);
+            border: 1px solid var(--dark-border);
+            border-radius: 16px;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            max-height: 650px;
+            overflow-y: auto;
+        }
+
+        .studio-control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .control-label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .control-label span {
+            color: var(--primary);
+            font-size: 0.8rem;
+        }
+
+        .grid-options {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        .opt-btn {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--dark-border);
+            color: var(--text-muted);
+            padding: 12px 6px;
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: center;
+            font-size: 0.75rem;
+            font-weight: 500;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            transition: var(--transition);
+        }
+
+        .opt-btn:hover, .opt-btn.active {
+            border-color: var(--primary);
+            color: var(--text-light);
+            background: rgba(197, 168, 128, 0.05);
+        }
+
+        .opt-btn-color {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .size-select, .glass-select {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--dark-border);
+            color: var(--text-light);
+            padding: 12px;
+            border-radius: 8px;
+            outline: none;
+            font-size: 0.9rem;
+            width: 100%;
+            cursor: pointer;
+        }
+
+        .size-select:focus, .glass-select:focus {
+            border-color: var(--primary);
+        }
+
+        /* Upload Button */
+        .upload-zone {
+            border: 2px dashed var(--dark-border);
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            background: rgba(255, 255, 255, 0.01);
+            position: relative;
+        }
+
+        .upload-zone:hover {
+            border-color: var(--primary);
+            background: rgba(197, 168, 128, 0.02);
+        }
+
+        .upload-zone input {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .upload-zone-icon {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .upload-zone-text {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        .upload-zone-text span {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* Room wall colors picker */
+        .color-palette {
+            display: flex;
+            gap: 10px;
+        }
+
+        .wall-color-dot {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: var(--transition);
+        }
+
+        .wall-color-dot.active {
+            border-color: var(--primary);
+            transform: scale(1.1);
+        }
+
+        /* Cart Drawer (Slide Out) */
+        .cart-drawer {
+            position: fixed;
+            top: 0;
+            right: -420px;
+            width: 420px;
+            height: 100%;
+            background: var(--dark-card);
+            border-left: 1px solid var(--dark-border);
+            z-index: 200;
+            box-shadow: -10px 0 40px rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @media (max-width: 480px) {
+            .cart-drawer {
+                width: 100%;
+                right: -100%;
+            }
+        }
+
+        .cart-drawer.open {
+            right: 0;
+        }
+
+        .cart-header {
+            padding: 25px;
+            border-bottom: 1px solid var(--dark-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-header h3 {
+            font-size: 1.5rem;
+        }
+
+        .close-cart {
+            background: none;
+            border: none;
+            color: var(--text-light);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .close-cart:hover {
+            color: var(--primary);
+        }
+
+        .cart-items {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .cart-empty {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            gap: 15px;
+            color: var(--text-muted);
+        }
+
+        .cart-empty-icon {
+            font-size: 3rem;
+            color: var(--dark-border);
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 15px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--dark-border);
+            border-radius: 8px;
+            padding: 12px;
+            position: relative;
+        }
+
+        .cart-item-img {
+            width: 70px;
+            height: 70px;
+            background: #111;
+            border-radius: 4px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cart-item-img img {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+        }
+
+        .cart-item-details {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            flex-grow: 1;
+        }
+
+        .cart-item-name {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-light);
+        }
+
+        .cart-item-meta {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .cart-item-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 8px;
+        }
+
+        .cart-item-price {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 0.95rem;
+        }
+
+        .cart-qty {
+            display: flex;
+            align-items: center;
+            border: 1px solid var(--dark-border);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .qty-btn {
+            background: none;
+            border: none;
+            color: var(--text-light);
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: var(--transition);
+        }
+
+        .qty-btn:hover {
+            background: var(--dark-border);
+        }
+
+        .qty-val {
+            padding: 0 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .remove-item {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .remove-item:hover {
+            color: #ef4444;
+        }
+
+        .cart-summary {
+            padding: 25px;
+            border-top: 1px solid var(--dark-border);
+            background: rgba(0, 0, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .summary-row.total {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-light);
+            border-top: 1px solid var(--dark-border);
+            padding-top: 12px;
+            margin-top: 5px;
+        }
+
+        .summary-row.total span {
+            color: var(--primary);
+        }
+
+        /* Overlay */
+        .overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 150;
+            opacity: 0;
+            pointer-events: none;
+            transition: var(--transition);
+        }
+
+        .overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        /* Checkout Modal */
+        .checkout-modal {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.9);
+            width: 90%;
+            max-width: 550px;
+            background: var(--dark-card);
+            border: 1px solid var(--dark-border);
+            border-radius: 16px;
+            z-index: 250;
+            padding: 35px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+            opacity: 0;
+            pointer-events: none;
+            transition: var(--transition);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .checkout-modal.open {
+            opacity: 1;
+            pointer-events: all;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .checkout-modal h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--dark-border);
+            padding-bottom: 15px;
+            color: var(--text-light);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 480px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .form-input {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--dark-border);
+            color: var(--text-light);
+            padding: 12px;
+            border-radius: 8px;
+            outline: none;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .form-input:focus {
+            border-color: var(--primary);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        /* Order Success Modal */
+        .success-modal {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.9);
+            width: 90%;
+            max-width: 480px;
+            background: var(--dark-card);
+            border: 1px solid var(--dark-border);
+            border-radius: 16px;
+            z-index: 300;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+            opacity: 0;
+            pointer-events: none;
+            transition: var(--transition);
+        }
+
+        .success-modal.open {
+            opacity: 1;
+            pointer-events: all;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .success-icon {
+            font-size: 4rem;
+            color: #10b981;
+            margin-bottom: 20px;
+            animation: scaleIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes scaleIn {
+            0% { transform: scale(0); }
+            100% { transform: scale(1); }
+        }
+
+        /* Reviews Wall Section */
+        .reviews {
+            padding: 80px 0;
+            background: var(--dark-bg);
+            border-top: 1px solid var(--dark-border);
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+            margin-top: 45px;
+        }
+
+        .review-card {
+            background: var(--dark-card);
+            border: 1px solid var(--dark-border);
+            border-radius: 12px;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            transition: var(--transition);
+        }
+
+        .review-card:hover {
+            border-color: var(--primary);
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .reviewer-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .reviewer-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--primary-dark);
+            color: #0f0f11;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        .reviewer-name {
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .reviewer-date {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .rating-stars {
+            color: #fbbf24;
+            font-size: 0.85rem;
+        }
+
+        .review-body {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        .review-photo-attachment {
+            margin-top: 10px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--dark-border);
+            height: 200px;
+            background: #111;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .review-photo-attachment img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Footer */
+        footer {
+            background: #09090b;
+            border-top: 1px solid var(--dark-border);
+            padding: 60px 0 30px 0;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr 0.8fr 1.2fr;
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        @media (max-width: 768px) {
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .footer-col h4 {
+            color: var(--text-light);
+            margin-bottom: 20px;
+            font-size: 1.05rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .footer-col a {
+            text-decoration: none;
+            color: var(--text-muted);
+            transition: var(--transition);
+        }
+
+        .footer-col a:hover {
+            color: var(--primary);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-link {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: var(--dark-card);
+            border: 1px solid var(--dark-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-light);
+            transition: var(--transition);
+        }
+
+        .social-link:hover {
+            background: var(--primary);
+            color: #0f0f11;
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid var(--dark-border);
+            padding-top: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container nav-wrapper">
+            <a href="#" class="logo">
+                <div class="logo-icon"><i class="fa-solid fa-gem"></i></div>
+                <div class="logo-text">SWAMI <span>PHOTOFRAMES</span></div>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="#" class="nav-link active">Home</a></li>
+                <li><a href="#categories" class="nav-link">Shop Frames</a></li>
+                <li><a href="#studio" class="nav-link">3D Customizer</a></li>
+                <li><a href="#reviews" class="nav-link">Customer Gallery</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="nav-btn" id="cartToggleBtn">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span class="badge" id="cartCount">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <h1>Transform Your Photos Into <br><span>Stunning 3D Masterpieces</span></h1>
+                <p>Explore premium handcrafted frames. Upload your custom family portraits, religious artwork, or modern digital prints and preview them instantly in an interactive 3D virtual environment before buying.</p>
+                <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                    <a href="#studio" class="btn btn-primary"><i class="fa-solid fa-wand-magic-sparkles"></i> Customize in 3D</a>
+                    <a href="#categories" class="btn btn-secondary">Browse Shop</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <h3>10K+</h3>
+                        <p>Frames Delivered</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>50+</h3>
+                        <p>Premium Mouldings</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>4.9★</h3>
+                        <p>Customer Rating</p>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image-wrapper">
+                <!-- 3D Card Animation in Hero -->
+                <div class="hero-card-3d" id="heroCard3D">
+                    <div class="frame-glass-reflection"></div>
+                    <div class="frame-style-gold" style="width: 100%; height: 100%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; padding: 15px; background: #fff;">
+                        <img src="images/products/radha_krishna_large.jpg" alt="Radha Krishna Premium Frame" style="width: 100%; height: 100%; object-fit: cover; box-shadow: 0 4px 10px rgba(0,0,0,0.15);">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories / Products Section -->
+    <section class="categories" id="categories">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Premium Frame Collection</h2>
+                <p>Browse our best-selling categories. Select any photo to load it directly into our state-of-the-art 3D visualizer studio for custom framing.</p>
+            </div>
+
+            <div class="cat-tabs">
+                <button class="cat-tab active" data-category="all">All Frames</button>
+                <button class="cat-tab" data-category="devotional">Spiritual & Devotional</button>
+                <button class="cat-tab" data-category="heroes">Historical & Heroes</button>
+                <button class="cat-tab" data-category="anime">Pop Culture & Anime</button>
+                <button class="cat-tab" data-category="modern">Abstract & Modern</button>
+            </div>
+
+            <div class="product-grid" id="productGrid">
+                <!-- Products will be dynamically generated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 3D Studio Section -->
+    <section class="studio" id="studio">
+        <div class="container">
+            <div class="section-header">
+                <h2>Interactive 3D Framing Studio</h2>
+                <p>Design your frame in real time. Rotate, scale, change margins, add glass reflections, and view it on a virtual room wall to match your home decor.</p>
+            </div>
+
+            <div class="studio-grid">
+                <!-- Left Visualizer Workspace -->
+                <div class="visualizer-panel" id="visualizerPanel">
+                    <div class="visualizer-view-tabs">
+                        <button class="view-tab active" id="viewTab3D">3D Object View</button>
+                        <button class="view-tab" id="viewTabRoom">3D Wall View</button>
+                    </div>
+
+                    <div class="visualizer-workspace" id="visualizerWorkspace">
+                        <!-- Custom styled Room Wall Background -->
+                        <div class="room-wall-bg" id="roomWallBg">
+                            <!-- SVGs and overlay to style the mock room wall environment -->
+                            <svg class="room-overlay-svg" viewBox="0 0 800 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Wooden shelf/sideboard cabinet -->
+                                <rect x="0" y="320" width="800" height="80" fill="#2d1a10" />
+                                <rect x="0" y="315" width="800" height="5" fill="#42291b" />
+                                <rect x="100" y="335" width="180" height="45" rx="3" fill="#1b0f0a" />
+                                <rect x="520" y="335" width="180" height="45" rx="3" fill="#1b0f0a" />
+                                <!-- Modern ceramic plant pot -->
+                                <path d="M680 315 L700 230 L730 230 L750 315 Z" fill="#eaeaea" />
+                                <!-- Dynamic plant leaves -->
+                                <path d="M715 230 C700 170, 650 160, 630 180 C650 200, 700 210, 715 230 Z" fill="#2e7d32" opacity="0.85"/>
+                                <path d="M715 230 C720 150, 760 140, 790 170 C770 190, 730 200, 715 230 Z" fill="#1b5e20" opacity="0.9"/>
+                                <path d="M715 230 C715 130, 700 120, 680 150 C690 180, 710 200, 715 230 Z" fill="#388e3c" opacity="0.8"/>
+                                <!-- Decorative books -->
+                                <rect x="230" y="275" width="15" height="40" fill="#a83232" />
+                                <rect x="245" y="265" width="18" height="50" fill="#325aa8" />
+                                <rect x="263" y="280" width="12" height="35" fill="#e5ad06" />
+                            </svg>
+                        </div>
+
+                        <!-- 3D Frame Object -->
+                        <div class="frame-3d-container" id="frame3DContainer">
+                            <div class="frame-3d-card" id="frame3DCard">
+                                <div class="frame-shadow" id="frameShadow"></div>
+                                <div class="frame-glass-reflection"></div>
+                                
+                                <!-- 3D Sides of the Frame -->
+                                <div class="frame-side frame-side-top" id="frameSideTop"></div>
+                                <div class="frame-side frame-side-bottom" id="frameSideBottom"></div>
+                                <div class="frame-side frame-side-left" id="frameSideLeft"></div>
+                                <div class="frame-side frame-side-right" id="frameSideRight"></div>
+
+                                <!-- Dynamic Frame content container -->
+                                <div class="frame-matting" id="frameMatting">
+                                    <div class="frame-artwork-container">
+                                        <img src="images/products/radha_krishna_large.jpg" class="frame-artwork" id="frameArtwork" alt="Active Artwork">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="z-index: 10; margin-top: 15px; color: var(--text-muted); font-size: 0.85rem;" id="rotationHint">
+                        <i class="fa-solid fa-arrows-spin"></i> Click and drag frame to inspect details & angles.
+                    </div>
+                </div>
+
+                <!-- Right Controls Panel -->
+                <div class="studio-controls">
+                    <!-- 1. Artwork Upload -->
+                    <div class="studio-control-group">
+                        <span class="control-label">1. Choose Photo From Gallery</span>
+                        <div class="upload-zone">
+                            <i class="fa-solid fa-cloud-arrow-up upload-zone-icon"></i>
+                            <div class="upload-zone-text">
+                                <span>Click to upload</span> or drag and drop<br>JPG, PNG, WebP up to 10MB
+                            </div>
+                            <input type="file" id="imageUploadInput" accept="image/*">
+                        </div>
+                    </div>
+
+                    <!-- 2. Select Frame Style -->
+                    <div class="studio-control-group">
+                        <span class="control-label">2. Select Frame Moulding</span>
+                        <div class="grid-options">
+                            <button class="opt-btn active" data-style="gold">
+                                <span class="opt-btn-color" style="background: linear-gradient(135deg, #d4af37, #aa7c11);"></span>
+                                Gold Ornate
+                            </button>
+                            <button class="opt-btn" data-style="mahogany">
+                                <span class="opt-btn-color" style="background: #5d2510;"></span>
+                                Mahogany Wood
+                            </button>
+                            <button class="opt-btn" data-style="black">
+                                <span class="opt-btn-color" style="background: #1a1a1a;"></span>
+                                Matte Black
+                            </button>
+                            <button class="opt-btn" data-style="silver">
+                                <span class="opt-btn-color" style="background: linear-gradient(135deg, #e0e0e0, #8a8a8a);"></span>
+                                Silver Metal
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 3. Matting & border options -->
+                    <div class="studio-control-group">
+                        <span class="control-label">3. Inner Matting (Passpartout) <span id="mattingWidthLabel">20px</span></span>
+                        <div class="grid-options" style="grid-template-columns: repeat(3, 1fr);">
+                            <button class="opt-btn" data-matting="none">None</button>
+                            <button class="opt-btn active" data-matting="medium">Medium</button>
+                            <button class="opt-btn" data-matting="large">Large</button>
+                        </div>
+                    </div>
+
+                    <!-- 4. Size selection -->
+                    <div class="studio-control-group">
+                        <span class="control-label">4. Select Frame Size</span>
+                        <select class="size-select" id="frameSizeSelect">
+                            <option value="6x8" data-price="499">Small (6" x 8") — ₹499</option>
+                            <option value="8x10" data-price="799" selected>Medium (8" x 10") — ₹799</option>
+                            <option value="12x18" data-price="1299">Standard (12" x 18") — ₹1,299</option>
+                            <option value="18x24" data-price="1999">Large (18" x 24") — ₹1,999</option>
+                            <option value="24x36" data-price="2999">Gallery (24" x 36") — ₹2,999</option>
+                        </select>
+                    </div>
+
+                    <!-- 5. Glass / Protection -->
+                    <div class="studio-control-group">
+                        <span class="control-label">5. Glass protection coating</span>
+                        <select class="glass-select" id="frameGlassSelect">
+                            <option value="normal" data-premium="0">Premium Normal Clear Glass (+₹0)</option>
+                            <option value="anti-glare" data-premium="150">Anti-Reflective Matte Glass (+₹150)</option>
+                            <option value="acrylic" data-premium="250">Heavy-Duty Acrylic Plexiglass (+₹250)</option>
+                        </select>
+                    </div>
+
+                    <!-- Room Wall controls (Hidden by default, shown in Room View) -->
+                    <div class="studio-control-group" id="roomViewControls" style="display: none;">
+                        <span class="control-label">Room Wall Color</span>
+                        <div class="color-palette">
+                            <div class="wall-color-dot active" style="background: #2a3439;" data-color="#2a3439"></div>
+                            <div class="wall-color-dot" style="background: #4A5D4E;" data-color="#4A5D4E"></div>
+                            <div class="wall-color-dot" style="background: #6D5C6C;" data-color="#6D5C6C"></div>
+                            <div class="wall-color-dot" style="background: #b5a48c;" data-color="#b5a48c"></div>
+                            <div class="wall-color-dot" style="background: #e2ded0;" data-color="#e2ded0"></div>
+                        </div>
+                    </div>
+
+                    <!-- Summary & Buy -->
+                    <div style="margin-top: 15px; border-top: 1px solid var(--dark-border); padding-top: 20px;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 20px;">
+                            <span style="font-weight: 500;">Custom Frame Total:</span>
+                            <span style="font-size: 1.5rem; font-weight: 700; color: var(--primary);" id="studioTotalPrice">₹799</span>
+                        </div>
+                        <button class="btn btn-primary" style="width: 100%;" id="studioAddToCartBtn"><i class="fa-solid fa-cart-plus"></i> Add Customized Frame To Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Customer Reviews & Wall Gallery -->
+    <section class="reviews" id="reviews">
+        <div class="container">
+            <div class="section-header">
+                <h2>Swami Photoframes Customer Wall</h2>
+                <p>See how our frames look in real customer homes! Our frames decorate home temples, living spaces, and galleries across the country.</p>
+            </div>
+
+            <div class="reviews-grid">
+                <!-- Review 1 -->
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer-info">
+                            <div class="reviewer-avatar">RK</div>
+                            <div>
+                                <div class="reviewer-name">Rahul K.</div>
+                                <div class="reviewer-date">2 weeks ago</div>
+                            </div>
+                        </div>
+                        <div class="rating-stars">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                    </div>
+                    <div class="review-body">
+                        "The Radha Krishna large golden ornate frame is absolutely gorgeous. The metallic details are high quality. Placed it in my living room."
+                    </div>
+                    <div class="review-photo-attachment">
+                        <img src="images/frame1.jpg" alt="Customer frame 1">
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer-info">
+                            <div class="reviewer-avatar">AP</div>
+                            <div>
+                                <div class="reviewer-name">Amit P.</div>
+                                <div class="reviewer-date">1 month ago</div>
+                            </div>
+                        </div>
+                        <div class="rating-stars">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                    </div>
+                    <div class="review-body">
+                        "Ordered a set of multiple historical and spiritual frames. They package everything super securely. Will buy again!"
+                    </div>
+                    <div class="review-photo-attachment">
+                        <img src="images/frame3.jpg" alt="Customer frame 2">
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer-info">
+                            <div class="reviewer-avatar">SP</div>
+                            <div>
+                                <div class="reviewer-name">Sanjay P.</div>
+                                <div class="reviewer-date">3 weeks ago</div>
+                            </div>
+                        </div>
+                        <div class="rating-stars">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                    </div>
+                    <div class="review-body">
+                        "Beautiful collection of Hanuman, Luffy, and round artistic waves. The 3D view on the site represents the physical dimensions perfectly."
+                    </div>
+                    <div class="review-photo-attachment">
+                        <img src="images/frame4.jpg" alt="Customer frame 3">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="#" class="logo" style="margin-bottom: 20px;">
+                        <div class="logo-icon"><i class="fa-solid fa-gem"></i></div>
+                        <div class="logo-text">SWAMI <span>PHOTOFRAMES</span></div>
+                    </a>
+                    <p style="line-height: 1.6; margin-bottom: 20px;">Crafting premium custom wooden and metal photo frames for all your spiritual, historical, pop-culture, and memory preservation needs.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fa-brands fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Categories</h4>
+                    <ul>
+                        <li><a href="#categories">Devotional & Deity Frames</a></li>
+                        <li><a href="#categories">Historical Leaders</a></li>
+                        <li><a href="#categories">Pop Culture & Anime</a></li>
+                        <li><a href="#categories">Abstract Art</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Studio Customizer</h4>
+                    <ul>
+                        <li><a href="#studio">Upload Custom Photo</a></li>
+                        <li><a href="#studio">3D Room Visualizer</a></li>
+                        <li><a href="#studio">Golden Moulding Frames</a></li>
+                        <li><a href="#studio">Custom Matting Options</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Us</h4>
+                    <ul>
+                        <li><i class="fa-solid fa-location-dot"></i> Swami Photoframes Studio, Main Road, Bengaluru, India</li>
+                        <li><i class="fa-solid fa-phone"></i> +91 96961 37126</li>
+                        <li><i class="fa-solid fa-envelope"></i> contact@swamiphotoframes.com</li>
+                        <li><i class="fa-solid fa-clock"></i> Mon - Sat: 9:00 AM - 9:00 PM</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Swami Photoframes. All rights reserved.</p>
+                <div style="display: flex; gap: 20px;">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Overlay & Cart Drawer -->
+    <div class="overlay" id="overlay"></div>
+
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-header">
+            <h3>Shopping Bag</h3>
+            <button class="close-cart" id="closeCartBtn"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="cart-items" id="cartItemsContainer">
+            <!-- Dynamically populated cart items -->
+        </div>
+        <div class="cart-summary">
+            <div class="summary-row">
+                <span>Subtotal</span>
+                <span id="cartSubtotal">₹0</span>
+            </div>
+            <div class="summary-row">
+                <span>Delivery Shipping</span>
+                <span id="cartShipping">₹0</span>
+            </div>
+            <div class="summary-row total">
+                <span>Grand Total</span>
+                <span id="cartTotal">₹0</span>
+            </div>
+            <button class="btn btn-primary" style="width: 100%; margin-top: 10px;" id="checkoutBtn"><i class="fa-solid fa-credit-card"></i> Proceed to Delivery Details</button>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="checkout-modal" id="checkoutModal">
+        <h3>Delivery Details</h3>
+        <form id="checkoutForm" onsubmit="event.preventDefault(); handleOrderSubmit();">
+            <div class="form-grid">
+                <div class="form-group full-width">
+                    <label for="fullName">Full Name</label>
+                    <input type="text" id="fullName" class="form-input" placeholder="Shubham Chakrawarti" required value="Shubham Chakrawarti">
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" class="form-input" placeholder="9696137126" required value="9696137126">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" class="form-input" placeholder="shubham2004.hc@gmail.com" required value="shubham2004.hc@gmail.com">
+                </div>
+                <div class="form-group full-width">
+                    <label for="address">Delivery Address</label>
+                    <input type="text" id="address" class="form-input" placeholder="Flat, House no., Building, Street Name" required value="123 Harmony Heights, Main Tech Park Rd">
+                </div>
+                <div class="form-group">
+                    <label for="city">City</label>
+                    <input type="text" id="city" class="form-input" placeholder="Bengaluru" required value="Bengaluru">
+                </div>
+                <div class="form-group">
+                    <label for="state">State</label>
+                    <input type="text" id="state" class="form-input" placeholder="Karnataka" required value="Karnataka">
+                </div>
+                <div class="form-group">
+                    <label for="pincode">Pincode</label>
+                    <input type="text" id="pincode" class="form-input" placeholder="560001" required value="560001">
+                </div>
+                <div class="form-group">
+                    <label for="shippingMode">Shipping Mode</label>
+                    <select class="glass-select" style="padding: 10px;" id="shippingMode">
+                        <option value="standard">Standard Delivery (3-5 days) — FREE</option>
+                        <option value="express">Express Delivery (1-2 days) — +₹150</option>
+                    </select>
+                </div>
+            </div>
+            <div style="display: flex; gap: 15px; margin-top: 25px;">
+                <button type="button" class="btn btn-secondary" style="flex: 1;" id="cancelCheckoutBtn">Cancel</button>
+                <button type="submit" class="btn btn-primary" style="flex: 1;"><i class="fa-solid fa-circle-check"></i> Place Order</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="success-modal" id="successModal">
+        <div class="success-icon"><i class="fa-solid fa-circle-check"></i></div>
+        <h2>Order Placed Successfully!</h2>
+        <p style="color: var(--text-muted); margin: 15px 0 25px 0; line-height: 1.5;">Your custom premium frames have been scheduled for handcrafting. An order invoice and tracking status has been sent to your email.</p>
+        
+        <div style="background: rgba(0,0,0,0.2); padding: 15px; border-radius: 8px; text-align: left; margin-bottom: 25px; border: 1px solid var(--dark-border); font-size: 0.85rem;">
+            <div style="margin-bottom: 8px;"><strong>Order ID:</strong> <span id="successOrderId" style="color: var(--primary); font-family: monospace;">SWAMI-94827-26</span></div>
+            <div style="margin-bottom: 8px;"><strong>Estimated Delivery:</strong> <span id="successDeliveryDate">24th August 2026</span></div>
+            <div><strong>Deliver to:</strong> <span id="successName">Shubham Chakrawarti</span></div>
+        </div>
+
+        <button class="btn btn-primary" style="width: 100%;" id="successCloseBtn">Continue Shopping</button>
+    </div>
+
+    <script>
+        // Core Products Data
+        const products = [
+            { id: 1, name: "Radha Krishna Premium Golden Ornate", category: "devotional", price: 1299, image: "images/products/radha_krishna_large.jpg", description: "Large traditional ornate golden frame featuring Radha Krishna." },
+            { id: 2, name: "Hanuman Chalisa Gold Frame", category: "devotional", price: 799, image: "images/products/hanuman_gold.jpg", description: "Spiritual golden framed print of Hanuman." },
+            { id: 3, name: "Swami Samarth Maharaj Spiritual Frame", category: "devotional", price: 599, image: "images/products/swami_samarth.jpg", description: "Divine portrait of Shri Swami Samarth in a clean wooden border." },
+            { id: 4, name: "Chatrapati Shivaji Maharaj Wooden Frame", category: "heroes", price: 899, image: "images/products/shivaji_maharaj.jpg", description: "Historically crafted wooden frame honoring Shivaji Maharaj." },
+            { id: 5, name: "Luffy - King of Pirates Anime Poster Frame", category: "anime", price: 499, image: "images/products/luffy_anime.jpg", description: "Vibrant high-resolution Anime One Piece poster in a modern black border." },
+            { id: 6, name: "Majestic Elephant Floral Wall Frame", category: "modern", price: 1199, image: "images/products/elephant_decor.jpg", description: "Elegant elephant artwork in a horizontal moulding border." },
+            { id: 7, name: "Lord Hanuman Blessing Frame", category: "devotional", price: 699, image: "images/products/hanuman_standing.jpg", description: "Traditional standing Hanuman portrait with realistic depth." },
+            { id: 8, name: "Ocean Waves Minimal Circular Frame", category: "modern", price: 1499, image: "images/products/ocean_wave_round.jpg", description: "Contemporary round frame capturing dynamic ocean wave strokes." },
+            { id: 9, name: "Panda Artwork Cute Portrait", category: "modern", price: 399, image: "images/products/panda_art.jpg", description: "Minimalist panda line art frame perfect for bedroom walls." },
+            { id: 10, name: "Lion Majestic Wild Portrait", category: "modern", price: 499, image: "images/products/lion_majestic.jpg", description: "Powerful close-up of a lion in a bold dark frame." },
+            { id: 11, name: "Lake Cottage Scenic Landscape", category: "modern", price: 649, image: "images/products/cottage_landscape.jpg", description: "Cozy nature landscape ideal for serene living room spaces." },
+            { id: 12, name: "Blessed Virgin Mary Traditional Frame", category: "devotional", price: 799, image: "images/products/virgin_mary.jpg", description: "Holy Mary classic vertical frame in deep wood style." }
+        ];
+
+        // State Management
+        let cart = [];
+        let activeCustomImage = "images/products/radha_krishna_large.jpg";
+        let activeCustomStyle = "gold";
+        let activeCustomMatting = "medium";
+        let activeCustomSize = "8x10";
+        let activeCustomGlass = "normal";
+        let activeWallColor = "#2a3439";
+        let activeViewMode = "3d"; // "3d" or "room"
+
+        // DOM Elements
+        const productGrid = document.getElementById("productGrid");
+        const categoryTabs = document.querySelectorAll(".cat-tab");
+        const frameArtwork = document.getElementById("frameArtwork");
+        const frame3DCard = document.getElementById("frame3DCard");
+        const frame3DContainer = document.getElementById("frame3DContainer");
+        const frameMatting = document.getElementById("frameMatting");
+        const frameShadow = document.getElementById("frameShadow");
+        
+        // Frame Thickness Sides
+        const sideTop = document.getElementById("frameSideTop");
+        const sideBottom = document.getElementById("frameSideBottom");
+        const sideLeft = document.getElementById("frameSideLeft");
+        const sideRight = document.getElementById("frameSideRight");
+
+        const imageUploadInput = document.getElementById("imageUploadInput");
+        const studioTotalPrice = document.getElementById("studioTotalPrice");
+        const frameSizeSelect = document.getElementById("frameSizeSelect");
+        const frameGlassSelect = document.getElementById("frameGlassSelect");
+        const studioAddToCartBtn = document.getElementById("studioAddToCartBtn");
+        
+        const cartToggleBtn = document.getElementById("cartToggleBtn");
+        const closeCartBtn = document.getElementById("closeCartBtn");
+        const cartDrawer = document.getElementById("cartDrawer");
+        const overlay = document.getElementById("overlay");
+        const cartItemsContainer = document.getElementById("cartItemsContainer");
+        const cartCount = document.getElementById("cartCount");
+        const cartSubtotal = document.getElementById("cartSubtotal");
+        const cartShipping = document.getElementById("cartShipping");
+        const cartTotal = document.getElementById("cartTotal");
+        
+        const checkoutBtn = document.getElementById("checkoutBtn");
+        const checkoutModal = document.getElementById("checkoutModal");
+        const cancelCheckoutBtn = document.getElementById("cancelCheckoutBtn");
+        const successModal = document.getElementById("successModal");
+        const successCloseBtn = document.getElementById("successCloseBtn");
+
+        const viewTab3D = document.getElementById("viewTab3D");
+        const viewTabRoom = document.getElementById("viewTabRoom");
+        const roomWallBg = document.getElementById("roomWallBg");
+        const roomViewControls = document.getElementById("roomViewControls");
+        const wallColorDots = document.querySelectorAll(".wall-color-dot");
+        const mattingWidthLabel = document.getElementById("mattingWidthLabel");
+
+        // Initialize Store Catalog
+        function renderProducts(categoryFilter = "all") {
+            productGrid.innerHTML = "";
+            const filtered = categoryFilter === "all" ? products : products.filter(p => p.category === categoryFilter);
+            
+            filtered.forEach(p => {
+                const card = document.createElement("div");
+                card.className = "product-card";
+                card.innerHTML = `
+                    <div class="product-img-wrapper">
+                        <span class="product-badge">${p.category}</span>
+                        <img src="${p.image}" alt="${p.name}" class="product-img">
+                        <div class="product-actions-overlay">
+                            <button class="btn btn-primary" onclick="loadArtworkToStudio('${p.image}', '${p.name}')">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i> Customize in 3D
+                            </button>
+                            <button class="btn btn-secondary" onclick="quickAdd(${p.id})">
+                                <i class="fa-solid fa-cart-plus"></i> Quick Add
+                            </button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-cat">${p.category}</span>
+                        <h4 class="product-title">${p.name}</h4>
+                        <div class="product-footer">
+                            <div class="product-price">₹${p.price} <span>starting</span></div>
+                        </div>
+                    </div>
+                `;
+                productGrid.appendChild(card);
+            });
+        }
+
+        // Category Tab switching
+        categoryTabs.forEach(tab => {
+            tab.addEventListener("click", () => {
+                categoryTabs.forEach(t => t.classList.remove("active"));
+                tab.classList.add("active");
+                renderProducts(tab.dataset.category);
+            });
+        });
+
+        // Load Artwork into Visualizer Studio
+        function loadArtworkToStudio(imageSrc, name) {
+            activeCustomImage = imageSrc;
+            frameArtwork.src = imageSrc;
+            
+            // Highlight frame style/matting options if we want to customize it
+            document.getElementById("studio").scrollIntoView({ behavior: "smooth" });
+            updateStudioPrice();
+        }
+
+        // Quick add to cart
+        function quickAdd(productId) {
+            const product = products.find(p => p.id === productId);
+            if (product) {
+                addToCart({
+                    name: product.name,
+                    price: product.price,
+                    image: product.image,
+                    frame: "Gold Ornate",
+                    size: "8\" x 10\"",
+                    glass: "Premium Normal Clear Glass",
+                    qty: 1
+                });
+            }
+        }
+
+        // Update Frame styling classes on visualizer
+        function applyFrameCustomizations() {
+            // Remove previous styling classes
+            frameMatting.className = "frame-matting";
+            frame3DCard.className = "frame-3d-card";
+
+            // Add Frame Moulding style
+            if (activeCustomStyle === "gold") {
+                frame3DCard.classList.add("frame-style-gold");
+                setSideColors("#c5a880");
+            } else if (activeCustomStyle === "mahogany") {
+                frame3DCard.classList.add("frame-style-mahogany");
+                setSideColors("#5d2510");
+            } else if (activeCustomStyle === "black") {
+                frame3DCard.classList.add("frame-style-black");
+                setSideColors("#1a1a1a");
+            } else if (activeCustomStyle === "silver") {
+                frame3DCard.classList.add("frame-style-silver");
+                setSideColors("#b0b0b0");
+            }
+
+            // Adjust matting border size
+            let pad = "20px";
+            if (activeCustomMatting === "none") {
+                pad = "0px";
+                mattingWidthLabel.innerText = "0px";
+            } else if (activeCustomMatting === "medium") {
+                pad = "20px";
+                mattingWidthLabel.innerText = "20px";
+            } else if (activeCustomMatting === "large") {
+                pad = "36px";
+                mattingWidthLabel.innerText = "36px";
+            }
+            frameMatting.style.padding = pad;
+
+            updateStudioPrice();
+        }
+
+        // Color the sides for the 3D depth effect
+        function setSideColors(colorHex) {
+            sideTop.style.backgroundColor = colorHex;
+            sideBottom.style.backgroundColor = colorHex;
+            sideLeft.style.backgroundColor = colorHex;
+            sideRight.style.backgroundColor = colorHex;
+            
+            // Adjust brightness of sides to simulate lighting angles
+            sideTop.style.filter = "brightness(0.8)";
+            sideBottom.style.filter = "brightness(0.6)";
+            sideLeft.style.filter = "brightness(0.7)";
+            sideRight.style.filter = "brightness(0.9)";
+        }
+
+        // Custom image upload handler
+        imageUploadInput.addEventListener("change", (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    activeCustomImage = event.target.result;
+                    frameArtwork.src = activeCustomImage;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Studio Moulding Buttons Listeners
+        const mouldingButtons = document.querySelectorAll("[data-style]");
+        mouldingButtons.forEach(btn => {
+            btn.addEventListener("click", () => {
+                mouldingButtons.forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                activeCustomStyle = btn.dataset.style;
+                applyFrameCustomizations();
+            });
+        });
+
+        // Studio Matting Buttons Listeners
+        const mattingButtons = document.querySelectorAll("[data-matting]");
+        mattingButtons.forEach(btn => {
+            btn.addEventListener("click", () => {
+                mattingButtons.forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                activeCustomMatting = btn.dataset.matting;
+                applyFrameCustomizations();
+            });
+        });
+
+        // Price Calculators
+        function updateStudioPrice() {
+            const sizeOption = frameSizeSelect.options[frameSizeSelect.selectedIndex];
+            const sizeBasePrice = parseInt(sizeOption.dataset.price);
+
+            const glassOption = frameGlassSelect.options[frameGlassSelect.selectedIndex];
+            const glassPremium = parseInt(glassOption.dataset.premium);
+
+            let mouldingPremium = 0;
+            if (activeCustomStyle === "gold") mouldingPremium = 150;
+            if (activeCustomStyle === "mahogany") mouldingPremium = 200;
+
+            let mattingPremium = 0;
+            if (activeCustomMatting === "large") mattingPremium = 100;
+
+            const total = sizeBasePrice + glassPremium + mouldingPremium + mattingPremium;
+            studioTotalPrice.innerText = `₹${total}`;
+        }
+
+        frameSizeSelect.addEventListener("change", updateStudioPrice);
+        frameGlassSelect.addEventListener("change", updateStudioPrice);
+
+        // Add customized frame to cart
+        studioAddToCartBtn.addEventListener("click", () => {
+            const sizeOption = frameSizeSelect.options[frameSizeSelect.selectedIndex];
+            const glassOption = frameGlassSelect.options[frameGlassSelect.selectedIndex];
+            const price = parseInt(studioTotalPrice.innerText.replace("₹", ""));
+            
+            const frameTypeName = {
+                gold: "Gold Ornate moulding",
+                mahogany: "Mahogany Wood moulding",
+                black: "Matte Black modern border",
+                silver: "Silver Metal moulding"
+            }[activeCustomStyle];
+
+            addToCart({
+                name: "Custom Photoframe - Swami Art",
+                price: price,
+                image: activeCustomImage,
+                frame: frameTypeName,
+                size: sizeOption.text.split("—")[0].trim(),
+                glass: glassOption.text.split("(+")[0].trim(),
+                qty: 1
+            });
+        });
+
+        // Interactive Mouse/Touch 3D Rotation on visualizer
+        let isDragging = false;
+        let startX = 0, startY = 0;
+        let rotX = 0, rotY = 0;
+        let currentRotX = 0, currentRotY = 0;
+
+        function handleDragStart(e) {
+            isDragging = true;
+            startX = e.clientX || e.touches[0].clientX;
+            startY = e.clientY || e.touches[0].clientY;
+            frame3DCard.style.transition = "none";
+        }
+
+        function handleDragMove(e) {
+            if (!isDragging) return;
+            const x = e.clientX || (e.touches && e.touches[0].clientX);
+            const y = e.clientY || (e.touches && e.touches[0].clientY);
+            
+            const deltaX = x - startX;
+            const deltaY = y - startY;
+            
+            rotY = currentRotY + deltaX * 0.4;
+            rotX = currentRotX - deltaY * 0.4;
+            
+            // Constrain rotation to keep it realistic
+            rotX = Math.max(-45, Math.min(45, rotX));
+            rotY = Math.max(-45, Math.min(45, rotY));
+
+            frame3DCard.style.transform = `rotateY(${rotY}deg) rotateX(${rotX}deg)`;
+            
+            // Dynamic glare shift
+            const reflection = document.querySelector(".frame-glass-reflection");
+            reflection.style.background = `linear-gradient(${135 + rotY}deg, rgba(255,255,255,${0.25 + rotX*0.003}) 0%, rgba(255,255,255,0.03) 40%, rgba(255,255,255,0) 60%)`;
+
+            // Dynamic shadow shift
+            frameShadow.style.transform = `translateZ(-25px) translate(${-rotY * 0.6}px, ${rotX * 0.6}px)`;
+        }
+
+        function handleDragEnd() {
+            isDragging = false;
+            currentRotX = rotX;
+            currentRotY = rotY;
+            frame3DCard.style.transition = "transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1)";
+        }
+
+        // Mouse Events
+        frame3DContainer.addEventListener("mousedown", handleDragStart);
+        window.addEventListener("mousemove", handleDragMove);
+        window.addEventListener("mouseup", handleDragEnd);
+
+        // Touch Events (Mobile support)
+        frame3DContainer.addEventListener("touchstart", handleDragStart, { passive: true });
+        window.addEventListener("touchmove", handleDragMove, { passive: true });
+        window.addEventListener("touchend", handleDragEnd);
+
+        // View Mode tabs (3D vs Room)
+        viewTab3D.addEventListener("click", () => {
+            viewTab3D.classList.add("active");
+            viewTabRoom.classList.remove("active");
+            activeViewMode = "3d";
+            roomWallBg.style.display = "none";
+            roomViewControls.style.display = "none";
+            
+            // Reset frame scale/tilt
+            frame3DContainer.style.transform = "scale(1)";
+            frame3DCard.style.transform = "rotateY(0deg) rotateX(0deg)";
+            currentRotX = 0; currentRotY = 0;
+            frameShadow.style.transform = "translateZ(-20px)";
+        });
+
+        viewTabRoom.addEventListener("click", () => {
+            viewTabRoom.classList.add("active");
+            viewTab3D.classList.remove("active");
+            activeViewMode = "room";
+            roomWallBg.style.display = "block";
+            roomViewControls.style.display = "flex";
+            
+            // Scale and center frame on the mock room wall
+            frame3DContainer.style.transform = "scale(0.65) translateY(-50px)";
+            frame3DCard.style.transform = "rotateY(0deg) rotateX(0deg)";
+            currentRotX = 0; currentRotY = 0;
+            frameShadow.style.transform = "translateZ(-20px)";
+            
+            updateWallColor();
+        });
+
+        // Room Wall Color Dots handler
+        wallColorDots.forEach(dot => {
+            dot.addEventListener("click", () => {
+                wallColorDots.forEach(d => d.classList.remove("active"));
+                dot.classList.add("active");
+                activeWallColor = dot.dataset.color;
+                updateWallColor();
+            });
+        });
+
+        function updateWallColor() {
+            if (activeViewMode === "room") {
+                roomWallBg.style.backgroundColor = activeWallColor;
+            }
+        }
+
+        // Cart Drawer Logic
+        function toggleCart(open = true) {
+            if (open) {
+                cartDrawer.classList.add("open");
+                overlay.classList.add("active");
+            } else {
+                cartDrawer.classList.remove("open");
+                overlay.classList.remove("active");
+            }
+        }
+
+        cartToggleBtn.addEventListener("click", () => toggleCart(true));
+        closeCartBtn.addEventListener("click", () => toggleCart(false));
+        overlay.addEventListener("click", () => {
+            toggleCart(false);
+            checkoutModal.classList.remove("open");
+            successModal.classList.remove("open");
+        });
+
+        // Add to Cart Array
+        function addToCart(item) {
+            // Check if item already exists with matching customizations
+            const existsIndex = cart.findIndex(c => 
+                c.name === item.name && 
+                c.frame === item.frame && 
+                c.size === item.size && 
+                c.glass === item.glass
+            );
+
+            if (existsIndex > -1) {
+                cart[existsIndex].qty += 1;
+            } else {
+                cart.push(item);
+            }
+            
+            updateCartUI();
+            toggleCart(true);
+        }
+
+        // Update Cart DOM
+        function updateCartUI() {
+            cartItemsContainer.innerHTML = "";
+            let subtotalVal = 0;
+            let totalQty = 0;
+
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = `
+                    <div class="cart-empty">
+                        <i class="fa-solid fa-bag-shopping cart-empty-icon"></i>
+                        <p>Your cart is empty</p>
+                    </div>
+                `;
+                checkoutBtn.style.display = "none";
+            } else {
+                checkoutBtn.style.display = "block";
+                cart.forEach((item, index) => {
+                    subtotalVal += item.price * item.qty;
+                    totalQty += item.qty;
+
+                    const itemDiv = document.createElement("div");
+                    itemDiv.className = "cart-item";
+                    itemDiv.innerHTML = `
+                        <div class="cart-item-img">
+                            <img src="${item.image}" alt="${item.name}">
+                        </div>
+                        <div class="cart-item-details">
+                            <span class="cart-item-name">${item.name}</span>
+                            <span class="cart-item-meta">${item.size} • ${item.frame} • ${item.glass}</span>
+                            <div class="cart-item-footer">
+                                <span class="cart-item-price">₹${item.price}</span>
+                                <div class="cart-qty">
+                                    <button class="qty-btn" onclick="adjustQty(${index}, -1)">-</button>
+                                    <span class="qty-val">${item.qty}</span>
+                                    <button class="qty-btn" onclick="adjustQty(${index}, 1)">+</button>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="remove-item" onclick="removeCartItem(${index})"><i class="fa-solid fa-trash-can"></i></button>
+                    `;
+                    cartItemsContainer.appendChild(itemDiv);
+                });
+            }
+
+            cartCount.innerText = totalQty;
+            cartSubtotal.innerText = `₹${subtotalVal}`;
+            
+            // Shipping free over 1000
+            const shippingVal = subtotalVal > 1000 ? 0 : (subtotalVal === 0 ? 0 : 99);
+            cartShipping.innerText = shippingVal === 0 ? "FREE" : `₹${shippingVal}`;
+            cartTotal.innerText = `₹${subtotalVal + shippingVal}`;
+        }
+
+        window.adjustQty = function(index, delta) {
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+            updateCartUI();
+        };
+
+        window.removeCartItem = function(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        };
+
+        // Checkout Trigger
+        checkoutBtn.addEventListener("click", () => {
+            toggleCart(false);
+            checkoutModal.classList.add("open");
+            overlay.classList.add("active");
+        });
+
+        cancelCheckoutBtn.addEventListener("click", () => {
+            checkoutModal.classList.remove("open");
+            overlay.classList.remove("active");
+        });
+
+        // Place Order Submit
+        window.handleOrderSubmit = function() {
+            const name = document.getElementById("fullName").value;
+            const orderId = `SWAMI-${Math.floor(10000 + Math.random() * 90000)}-${new Date().getDate()}`;
+            
+            // Generate delivery date (3 days from now)
+            const delivery = new Date();
+            delivery.setDate(delivery.getDate() + 3);
+            const dateStr = delivery.toLocaleDateString("en-IN", { day: 'numeric', month: 'long', year: 'numeric' });
+
+            // Display in success modal
+            document.getElementById("successOrderId").innerText = orderId;
+            document.getElementById("successDeliveryDate").innerText = dateStr;
+            document.getElementById("successName").innerText = name;
+
+            // Clear cart
+            cart = [];
+            updateCartUI();
+
+            checkoutModal.classList.remove("open");
+            successModal.classList.add("open");
+        };
+
+        successCloseBtn.addEventListener("click", () => {
+            successModal.classList.remove("open");
+            overlay.classList.remove("active");
+        });
+
+        // Initialize App
+        renderProducts();
+        applyFrameCustomizations();
+
+        // 3D Tilt Effect on Hero card
+        const heroCard = document.getElementById("heroCard3D");
+        if (heroCard) {
+            document.addEventListener("mousemove", (e) => {
+                const box = heroCard.getBoundingClientRect();
+                const centerX = box.left + box.width / 2;
+                const centerY = box.top + box.height / 2;
+                const mouseX = e.clientX - centerX;
+                const mouseY = e.clientY - centerY;
+                
+                const maxRotate = 15;
+                const rotX = -(mouseY / (window.innerHeight / 2)) * maxRotate;
+                const rotY = (mouseX / (window.innerWidth / 2)) * maxRotate;
+                
+                heroCard.style.transform = `rotateY(${rotY}deg) rotateX(${rotX}deg)`;
+            });
+        }
+    </script>
+</body>
+</html>
